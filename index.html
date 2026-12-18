@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apartment Valuation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Price valuation</p>
+        <h1>Apartment Valuation</h1>
+        <p class="subtitle">
+          Valor de mercado antes e depois da reforma, e aluguel × venda,
+          a partir de imóveis comparáveis.
+        </p>
+      </div>
+      <p class="badge">Dados de exemplo fictícios</p>
+    </header>
+
+    <main>
+      <section class="card settings" aria-label="Premissas">
+        <h2>Premissas do apartamento</h2>
+        <div class="grid inputs">
+          <label>Área (m²)<input id="areaM2" type="number" min="20" step="1" /></label>
+          <label>Quartos<input id="bedrooms" type="number" min="0" step="1" /></label>
+          <label>Suítes<input id="suites" type="number" min="0" step="1" /></label>
+          <label>Banheiros<input id="bathrooms" type="number" min="0" step="1" /></label>
+          <label>Vagas<input id="parkingSpots" type="number" min="0" step="1" /></label>
+          <label>
+            Base de comparáveis
+            <select id="basis">
+              <option value="building">Mesmo condomínio</option>
+              <option value="neighborhood">Entorno</option>
+              <option value="combined">Combinado</option>
+            </select>
+          </label>
+          <label>Ajuste pré-reforma (%)<input id="preAdjPct" type="number" step="0.5" /></label>
+          <label>Ajuste pós-reforma (%)<input id="postAdjPct" type="number" step="0.5" /></label>
+          <label>Custo da reforma (R$)<input id="renovationCostBrl" type="number" min="0" step="1000" /></label>
+        </div>
+        <p class="hint">
+          As premissas ficam salvas no seu navegador. Os anúncios de exemplo
+          estão em <code>src/sample-data.js</code> — troque pelos seus.
+        </p>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Abas">
+        <button role="tab" id="tab-valuation" aria-selected="true" aria-controls="panel-valuation">Valorização</button>
+        <button role="tab" id="tab-rent" aria-selected="false" aria-controls="panel-rent">Aluguel × Venda</button>
+      </nav>
+
+      <section id="panel-valuation" role="tabpanel" aria-labelledby="tab-valuation">
+        <div class="grid cards" id="valuation-cards"></div>
+        <p class="hint" id="valuation-note"></p>
+        <section class="card">
+          <h2>Comparáveis de venda</h2>
+          <div class="table-wrap"><table id="sale-table"></table></div>
+        </section>
+      </section>
+
+      <section id="panel-rent" role="tabpanel" aria-labelledby="tab-rent" hidden>
+        <div class="grid cards" id="rent-cards"></div>
+        <section class="card">
+          <h2>Evolução semanal do mercado</h2>
+          <div id="history"></div>
+          <p class="hint">
+            Histórico de exemplo. Rode <code>npm run snapshot</code> uma vez por
+            semana (ou use o workflow agendado) para registrar a coleta da semana.
+          </p>
+        </section>
+        <section class="card">
+          <h2>Comparáveis de aluguel</h2>
+          <div class="table-wrap"><table id="rent-table"></table></div>
+        </section>
+      </section>
+
+      <footer>
+        <p>
+          Estimativa a partir de preços <em>anunciados</em>, não de fechamento.
+          Não é uma avaliação formal (laudo) nem recomendação de investimento.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
